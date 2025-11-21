@@ -1,0 +1,46 @@
+const names = ["Test1", "Test2", "Test3"];
+const listContainer = document.querySelector(".list");
+const nameInput = document.getElementById("nameInput");
+
+// Function to display names and create buttons
+function displayNames(namesToDisplay) {
+    listContainer.innerHTML = "";
+    namesToDisplay.forEach((name, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${name}
+            <button onclick="editUser('${name}', ${index})">Edit</button>
+            <button onclick="deleteUser(${index})">Delete</button>
+        `;
+        listContainer.appendChild(li);
+    });
+}
+
+// Function to delete a user
+function deleteUser(index) {
+    names.splice(index, 1);
+    displayNames(names);
+}
+
+// Function to edit a user (prompts for new name)
+function editUser(oldName, index) {
+    const newName = prompt(`Enter new name for ${oldName}:`, oldName);
+    if (newName !== null && newName.trim() !== "") {
+        names[index] = newName.trim();
+        displayNames(names);
+    }
+}
+
+// Initial display of names
+displayNames(names);
+
+// Add event listener for the "Add user" button (assuming it has one)
+// Example: document.querySelector('button').addEventListener('click', addUser);
+function addUser() {
+    const newName = nameInput.value.trim();
+    if (newName !== "") {
+        names.push(newName);
+        displayNames(names);
+        nameInput.value = ""; // Clear input field
+    }
+}
